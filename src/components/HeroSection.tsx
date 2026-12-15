@@ -12,7 +12,7 @@ import imgTreatment from '@/assets/friendly/gallery-treatment.webp';
 
 // header is fixed h-16 / md:h-20 (light), the wrapper pads below it
 const HERO_H =
-  'h-[max(460px,min(560px,calc(100svh-184px)))] md:h-[min(70svh,640px)] lg:h-[max(480px,min(80svh,750px,calc(100svh-190px)))]';
+  'h-[max(440px,min(560px,calc(100svh-184px)))] md:h-[min(70svh,640px)] lg:h-[max(460px,min(80svh,750px,calc(100svh-144px)))]';
 
 const NAVY = 'hsl(220 24% 13%)';
 const RED = 'hsl(0 60% 62%)'; // brand accent lifted for contrast on navy
@@ -89,14 +89,14 @@ function Cover({ zh, L }: { zh: boolean; L: (en: string, zh: string) => string }
           {/* masthead */}
           <h1
             data-hero-title
-            className="text-[clamp(52px,9.2vw,140px)] font-extrabold uppercase leading-[0.86] tracking-[-0.045em] text-white"
+            className="text-[clamp(52px,min(9.2vw,14svh),140px)] font-extrabold uppercase leading-[0.86] tracking-[-0.045em] text-white"
           >
             Dr. Patrick<br />Wu
           </h1>
           <p data-hero-in className={`text-white ${zh ? 'font-chinese text-xl font-medium tracking-[0.2em] md:text-2xl' : 'text-base font-medium uppercase tracking-[0.18em] md:text-xl md:tracking-[0.32em]'}`}>
             {L('Attentive. Sincere. Patient.', '用心。真誠。耐心。')}
           </p>
-          <p data-hero-in className="max-w-md text-[15px] font-light leading-relaxed text-white/75">
+          <p data-hero-in className="max-w-md text-[15px] font-light leading-relaxed text-white/75 [@media(max-width:767px)_and_(max-height:740px)]:hidden">
             {L(
               'Two established dental clinics serving Vancouver and Richmond, for patients of all ages.',
               '兩間知名牙醫診所，服務溫哥華與列治文，照顧各年齡層的患者。',
