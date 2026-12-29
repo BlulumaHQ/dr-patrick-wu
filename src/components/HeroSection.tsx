@@ -24,16 +24,17 @@ const btnPrimary =
 const btnGhost =
   'inline-flex items-center gap-2 rounded border border-white/40 px-6 py-3 font-medium tracking-wide text-white/90 transition-colors hover:border-white hover:text-white';
 
-function Buttons({ primary, secondary }: { primary: Cta; secondary?: Cta }) {
+function Buttons({ primary, secondary, tight = false }: { primary: Cta; secondary?: Cta; tight?: boolean }) {
+  const t = tight ? ' max-md:px-4 max-md:text-[15px] max-md:tracking-normal' : '';
   return (
     <div data-hero-in className="flex flex-wrap gap-3 pt-1">
-      <a href={primary.href} className={btnPrimary}>
+      <a href={primary.href} className={btnPrimary + t}>
         {primary.icon === 'phone' ? <Phone className="h-4 w-4" /> : null}
         {primary.label}
         {primary.icon ? null : <ArrowRight className="h-4 w-4" />}
       </a>
       {secondary && (
-        <a href={secondary.href} className={btnGhost}>
+        <a href={secondary.href} className={btnGhost + t}>
           {secondary.icon === 'phone' ? <Phone className="h-4 w-4" /> : null}
           {secondary.label}
         </a>
@@ -44,14 +45,13 @@ function Buttons({ primary, secondary }: { primary: Cta; secondary?: Cta }) {
 
 /** Photo slides keep the editorial voice: a "story" number, a caption rule, then the headline. */
 function Story({
-  no, kicker, title, body, primary, secondary, zh,
+  no, kicker, title, body, primary, secondary, zh, low = false,
 }: {
-  no: string; kicker: string; title: ReactNode; body: string; primary: Cta; secondary?: Cta; zh: boolean;
+  no: string; kicker: string; title: ReactNode; body: string; primary: Cta; secondary?: Cta; zh: boolean; low?: boolean;
 }) {
   return (
     <div className="relative h-full">
-    <div aria-hidden className="absolute inset-0 md:hidden" style={{ background: 'linear-gradient(0deg, rgba(17,22,33,.95) 0%, rgba(17,22,33,.75) 50%, rgba(17,22,33,.1) 100%)' }} />
-    <div className="section-container relative flex h-full flex-col justify-end gap-5 pb-20 md:justify-center md:pb-10">
+    <div className={`section-container relative flex h-full flex-col justify-end gap-5 pb-16 max-md:gap-3.5 md:pb-10 ${low ? 'md:pb-16 lg:justify-center lg:pb-10' : 'md:justify-center'}`}>
       <div data-hero-in className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/70">
         <span className="text-2xl font-extrabold tracking-tight" style={{ color: RED }}>{no}</span>
         <span className="h-px w-10 bg-white/40" />
@@ -63,8 +63,8 @@ function Story({
       >
         {title}
       </h2>
-      <p data-hero-in className="max-w-md text-base font-light leading-relaxed text-white/80 md:text-lg">{body}</p>
-      <Buttons primary={primary} secondary={secondary} />
+      <p data-hero-in className={`max-w-md text-base font-light leading-relaxed text-white/80 md:text-lg ${low ? 'md:max-lg:max-w-sm' : ''}`}>{body}</p>
+      <Buttons tight primary={primary} secondary={secondary} />
     </div>
     </div>
   );
@@ -140,12 +140,17 @@ const HeroSection = () => {
       },
       {
         kind: 'photo',
+        stackM: true,
         src: imgPatient,
+        pos: '0% 30%',
+        posM: '30% 0%',
+        sideD: '57%',
         alt: L('Dr. Patrick Wu checking a young patient’s teeth', '吳柏翰醫師為小朋友檢查牙齒'),
         reveal: 'shutters',
         textFx: 'blur',
         content: (
           <Story
+            low
             zh={zh}
             no="01"
             kicker={L('Care for every age', '全家大小的照護')}
@@ -161,6 +166,7 @@ const HeroSection = () => {
       },
       {
         kind: 'photo',
+        stackM: true,
         src: imgFriendly,
         alt: L('Book-lined waiting lounge at Friendly Dental Centre in Richmond', '列治文友善牙醫中心的書牆候診區'),
         reveal: 'circle',
@@ -182,6 +188,7 @@ const HeroSection = () => {
       },
       {
         kind: 'photo',
+        stackM: true,
         src: imgLM,
         alt: L('Welcome area at Little Mountain Dental Centre in Vancouver', '溫哥華小山牙醫中心的接待區'),
         reveal: 'diagonal',
@@ -203,6 +210,7 @@ const HeroSection = () => {
       },
       {
         kind: 'photo',
+        stackM: true,
         src: imgTreatment,
         alt: L('Bright, modern treatment room with a dental chair', '明亮現代的診療室'),
         reveal: 'zoom',
@@ -237,6 +245,7 @@ const HeroSection = () => {
         designedBg={`radial-gradient(110% 90% at 82% 40%, hsl(220 24% 22%) 0%, ${NAVY} 60%, hsl(220 26% 9%) 100%)`}
         canvasColor="hsl(215 30% 72%)"
         accent={RED}
+        stackBg={NAVY}
       />
     </div>
   );
